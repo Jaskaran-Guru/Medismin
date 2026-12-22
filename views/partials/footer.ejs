@@ -1,0 +1,64 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>
+            </svg>
+          </span>
+          <%= brand.fullName %>
+        </div>
+        <p style="font-size:0.9rem;color:rgba(255,255,255,0.72);max-width:340px;">
+          Integrated multispecialty hospitals built for decisive emergency care, rapid diagnostics, and seamless patient-doctor coordination.
+        </p>
+        <p class="mt-2" style="font-size:0.86rem;">
+          <strong>24/7 Emergency Helpline:</strong>
+          <a href="tel:<%= brand.emergencyNumber %>" style="color:#fca5a5;font-weight:700;"><%= brand.helplineDisplay %></a>
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Patient Care</h4>
+        <ul class="footer-links">
+          <li><a href="/#doctors">Find a Specialist</a></li>
+          <li><a href="/bookappointment">Book Appointment</a></li>
+          <li><a href="/#triage">Emergency Symptom Guide</a></li>
+          <li><a href="/dashbordpatient">Patient Portal</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Hospital</h4>
+        <ul class="footer-links">
+          <li><a href="/aboutus">About <%= brand.name %></a></li>
+          <li><a href="/#specialties">Centers of Excellence</a></li>
+          <li><a href="/#centers">ER Locations &amp; Beds</a></li>
+          <li><a href="/dashborddoctor">Doctor Command Center</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Emergency Access</h4>
+        <p style="font-size:0.86rem;color:rgba(255,255,255,0.72);margin-bottom:12px;">
+          Rapid ACLS ambulance units standing by across all three hospital hubs.
+        </p>
+        <button type="button" class="btn btn-emergency btn-sm btn-block" data-open-emergency>Request Ambulance</button>
+        <p class="mt-2" style="font-size:0.8rem;color:rgba(255,255,255,0.6);">
+          Email: <%= brand.email %>
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; <%= brand.year %> <%= brand.fullName %>. All rights reserved.</span>
+      <span>24/7 Emergency Ready &middot; Secure Patient &amp; Clinician Portals</span>
+    </div>
+  </div>
+</footer>
+
+<%- include('./emergency-modal') %>
+<script src="/js/app.js" defer></script>
+</body>
+</html>

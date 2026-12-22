@@ -1,0 +1,21 @@
+<%- include('partials/head') %>
+<%- include('partials/navbar') %>
+
+<main class="container">
+  <section class="error-shell">
+    <div class="error-code"><%= statusCode || 500 %></div>
+    <h1><%= heading || 'Something went wrong' %></h1>
+    <p class="text-muted mt-2"><%= message || 'Please try again or return to the homepage.' %></p>
+
+    <div class="mt-4" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <a href="<%= (primaryCta && primaryCta.href) || '/' %>" class="btn btn-primary">
+        <%= (primaryCta && primaryCta.label) || 'Return Home' %>
+      </a>
+      <button type="button" class="btn btn-emergency" data-open-emergency>
+        Emergency SOS (<%= brand.helplineDisplay %>)
+      </button>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

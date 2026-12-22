@@ -1,23 +1,16 @@
-const { MongoClient } = require('mongodb');
+const mongoose = require('mongoose');
 
-const uri = 'mongodb://localhost:27017/medismin'; 
-const client = new MongoClient(uri);
-
-let db;
+const uri = process.env.MONGODB_URI || 'mongodb://localhost:27017/medismin';
 
 async function connectToDB() {
-    try {
-        await client.connect();
-        db = client.db('medismin'); // Use your actual DB name here
-        console.log(' Connected to MongoDB');
-    } catch (err) {
-        console.error(' MongoDB connection error:', err);
-    }
+  if (mongoose.connection.readyState === 1) {
+    return mongoose.connection.db;
+  }
+  await mongoose.connect(uri, { serverSelectionTimeoutMS: 5000 });
+  return mongoose.connection.db;
 }
 
-// Call it immediately
-connectToDB();
-
 module.exports = {
-    getDb: () => db,
+  connectToDB,
+  getDb: () => (mongoose.connection.readyState === 1 ? mongoose.connection.db : null)
 };

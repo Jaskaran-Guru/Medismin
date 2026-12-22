@@ -1,0 +1,85 @@
+<!-- Quick Ambulance & Emergency Dispatch Modal -->
+<div class="modal-backdrop" id="emergencyModal" role="dialog" aria-modal="true" aria-labelledby="emergencyModalTitle">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div>
+        <h2 id="emergencyModalTitle">24/7 Emergency &amp; Ambulance Dispatch</h2>
+        <p>For life-threatening collapse, choking, or active severe bleeding, also dial <strong><%= brand.helplineDisplay %></strong> directly.</p>
+      </div>
+      <button type="button" class="modal-close" data-close-emergency aria-label="Close emergency modal">
+        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="alert alert-error hidden" id="emergencyDispatchError" role="alert"></div>
+
+      <form id="emergencyDispatchForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="erPatientName">Patient Name *</label>
+            <input class="form-control" type="text" id="erPatientName" name="patientName" value="<%= user ? (user.fullName || user.username) : '' %>" placeholder="Full name or 'Unknown'" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="erPhone">Callback Phone *</label>
+            <input class="form-control" type="tel" id="erPhone" name="phone" value="<%= user && user.phone ? user.phone : '' %>" placeholder="e.g. +1 555 234 5678" required>
+          </div>
+        </div>
+
+        <div class="form-group mt-2">
+          <label class="form-label" for="erLocation">Pickup Address / Landmark *</label>
+          <input class="form-control" type="text" id="erLocation" name="location" placeholder="Street, building, floor, or nearest landmark" required>
+        </div>
+
+        <div class="form-grid mt-2">
+          <div class="form-group">
+            <label class="form-label" for="erType">Emergency Type *</label>
+            <select class="form-control" id="erType" name="emergencyType" required>
+              <option value="Cardiac / Chest Pain">Cardiac / Chest Pain</option>
+              <option value="Stroke / Neurological">Stroke / Neurological</option>
+              <option value="Accident / Trauma">Accident / Trauma</option>
+              <option value="Breathing Difficulty">Breathing Difficulty</option>
+              <option value="Pediatric Emergency">Pediatric Emergency</option>
+              <option value="Severe Pain / Other">Severe Pain / Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="erSeverity">Severity Level</label>
+            <select class="form-control" id="erSeverity" name="severity">
+              <option value="critical">Critical — Immediate ACLS</option>
+              <option value="urgent">Urgent — Rapid Care</option>
+              <option value="moderate">Moderate — Assisted Transport</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group mt-2">
+          <label class="form-label" for="erSymptoms">Symptoms / Notes (Optional)</label>
+          <textarea class="form-control" id="erSymptoms" name="symptoms" rows="2" placeholder="Consciousness, allergies, duration of symptoms..."></textarea>
+        </div>
+
+        <div class="mt-3">
+          <button type="submit" class="btn btn-emergency btn-lg btn-block">Dispatch Ambulance Request</button>
+          <p class="text-muted mt-1">Your details are sent directly to the <%= brand.name %> ER triage desk.</p>
+        </div>
+      </form>
+
+      <div id="emergencyDispatchResult" class="dispatch-confirmation hidden" role="status">
+        <div class="icon-box icon-box-emerald" style="margin:0 auto 10px;">
+          <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h3>Ambulance Request Logged</h3>
+        <p class="text-muted mt-1">Keep your phone reachable. Our emergency coordinator is reviewing your pickup location.</p>
+        <div class="dispatch-ref" id="dispatchRefCode">ER-000000</div>
+        <p><strong>Estimated Dispatch ETA:</strong> <span id="dispatchEta">10–14 minutes</span></p>
+        <div class="mt-3" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <a href="tel:<%= brand.emergencyNumber %>" class="btn btn-emergency">Call <%= brand.helplineDisplay %> Now</a>
+          <button type="button" class="btn btn-outline" id="resetEmergencyFormBtn">Submit Another Request</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notification Container -->
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
