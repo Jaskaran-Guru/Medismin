@@ -9,7 +9,7 @@ const mongoose = require('mongoose');
 const session = require('express-session');
 const MongoStore = require('connect-mongo');
 
-const apiRoutes = require('./api/apiRoutes');
+const apiRoutes = require('./routes/apiRoutes');
 const appointmentRoutes = require('./routes/appointment');
 const errorHandler = require('./middlewares/ErrorHandler');
 const loggerMiddleware = require('./middlewares/Logger');
@@ -29,6 +29,7 @@ const {
 
 const app = express();
 const PORT = process.env.PORT || 8080;
+const FRONTEND_DIR = path.join(__dirname, '..', 'frontend');
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/medismin';
 const SESSION_SECRET = process.env.SESSION_SECRET || 'pulsecare-dev-session-secret-change-in-prod';
 
@@ -60,13 +61,13 @@ app.use(cookieParser());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-// Static Assets
-app.use(express.static(path.join(__dirname, 'public')));
-app.use(express.static(path.join(__dirname, 'images')));
+// Static Assets (served from frontend/public)
+app.use(express.static(path.join(FRONTEND_DIR, 'public')));
+app.use(express.static(path.join(FRONTEND_DIR, 'public', 'images')));
 
-// View Engine
+// View Engine (served from frontend/views)
 app.set('view engine', 'ejs');
-app.set('views', path.join(__dirname, 'views'));
+app.set('views', path.join(FRONTEND_DIR, 'views'));
 
 // Database Connection (Mongoose 8 clean options)
 mongoose
