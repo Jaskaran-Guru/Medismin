@@ -28,7 +28,8 @@ const {
 } = require('./data/hospitalData');
 
 const app = express();
-const PORT = process.env.PORT || 8080;
+const BASE_PORT = parseInt(process.env.PORT, 10) || 3000;
+const EXPLICIT_PORT = Boolean(process.env.PORT);
 const FRONTEND_DIR = path.join(__dirname, '..', 'frontend');
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/medismin';
 const SESSION_SECRET = process.env.SESSION_SECRET || 'pulsecare-dev-session-secret-change-in-prod';
@@ -623,6 +624,23 @@ app.use((req, res) => {
 // Global Error Handler (MUST be last)
 app.use(errorHandler);
 
-app.listen(PORT, () => {
-  console.log(`${BRAND.fullName} server running at http://localhost:${PORT}`);
-});
+function startServer(port, attemptsLeft = 10) {
+  const server = app.listen(port, () => {
+    console.log(`${BRAND.fullName} server running at http://localhost:${port}`);
+  });
+
+  server.on('error', (err) => {
+    if (err.code === 'EADDRINUSE' && !EXPLICIT_PORT && attemptsLeft > 0) {
+      console.warn(`Port ${port} is busy, trying http://localhost:${port + 1}...`);
+      return startServer(port + 1, attemptsLeft - 1);
+    }
+    if (err.code === 'EADDRINUSE') {
+      console.error(`Port ${port} is already in use. Set PORT to a free port or stop the process using port ${port}.`);
+      process.exit(1);
+    }
+    console.error('Server error:', err.message);
+    process.exit(1);
+  });
+}
+
+startServer(BASE_PORT);
